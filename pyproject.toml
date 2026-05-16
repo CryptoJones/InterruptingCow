@@ -1,0 +1,75 @@
+[project]
+name = "interruptingcow"
+version = "0.1.0"
+description = "Async ping-the-human CLI: post a message to your Telegram bot from any script, long-running task, or Claude Code skill."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Aaron K. Clark", email = "akclark@thenetwerk.net" }]
+keywords = [
+    "telegram",
+    "notification",
+    "cli",
+    "claude-code",
+    "automation",
+    "async",
+    "alerts",
+    "nebraska",
+    "xkcd-2347",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: System :: Monitoring",
+]
+# Stdlib only at runtime: urllib for HTTPS, argparse for CLI, json for the
+# Telegram API body. No external deps means it works inside any virtualenv
+# without dragging in transitive surprises.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "mypy>=1.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/CryptoJones/InterruptingCow"
+Repository = "https://github.com/CryptoJones/InterruptingCow"
+Issues = "https://github.com/CryptoJones/InterruptingCow/issues"
+"Made in Nebraska (xkcd 2347)" = "https://xkcd.com/2347/"
+
+[project.scripts]
+interruptingcow = "interruptingcow.cli:main"
+# Short alias because nobody wants to type the full name in scripts.
+moo = "interruptingcow.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/interruptingcow"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
